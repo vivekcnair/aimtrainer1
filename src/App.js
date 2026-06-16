@@ -121,7 +121,7 @@ export default function AimTrainer() {
       }
       return alive;
     });
-  }, []);
+  }, [arenaSize.width, arenaSize.height]);
 
   useGameLoop(playing, onTick);
 
@@ -130,7 +130,7 @@ export default function AimTrainer() {
       const score = calcScore(hits, reactionTimes.length ? reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length : 999);
       if (score > highScore) setHighScore(score);
     }
-  }, [phase]);
+  }, [phase, hits, reactionTimes, highScore]);
 
   const startGame = () => {
     setTargets([spawnTarget(arenaSize.width, arenaSize.height), spawnTarget(arenaSize.width, arenaSize.height)]);
